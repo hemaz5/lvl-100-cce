@@ -1,75 +1,121 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مكتبة مواد cce lvl100</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14213d;--paper:#f6f7f2;--grid:#e1e6ec;--card:#fff;--muted:#5b6b7f;--line:#cfd7e0;--accent:#f2a900;--on-accent:#14213d}
-@media (prefers-color-scheme:dark){:root{--ink:#e8edf5;--paper:#0f1724;--grid:#1a2536;--card:#162133;--muted:#9aa9bd;--line:#2a3a52}}
+:root{--bg:#0a0e1b;--dot:#1a2236;--head:#0e1322;--card:#1a2338;--line:#27324b;--tx:#f1f5fb;--mut:#94a3b8;--soft:#222c45;--deep:#121a2d;--tbg:rgba(250,204,21,.14);--tfg:#facc15}
+:root[data-theme=light]{--bg:#eef2f8;--dot:#d5dce9;--head:#fff;--card:#fff;--line:#dbe3ef;--tx:#101a2e;--mut:#5b6b82;--soft:#eef2f8;--deep:#f7f9fc;--tbg:rgba(79,70,229,.12);--tfg:#4f46e5}
 *{box-sizing:border-box}
-html{scroll-padding-top:12px}
-body{margin:0;font-family:"Readex Pro",Tahoma,system-ui,sans-serif;color:var(--ink);background:var(--paper);
-background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-background-size:28px 28px;line-height:1.7}
-.wrap{max-width:860px;margin:0 auto;padding:40px 18px 64px}
-header h1{font-size:clamp(1.9rem,6vw,3rem);font-weight:600;margin:10px 0 6px;line-height:1.25}
-header p{margin:0;color:var(--muted);max-width:52ch}
-.badge{display:inline-block;border:1.5px solid var(--ink);padding:1px 12px;border-radius:99px;font-size:.8rem}
-.tools{display:flex;gap:10px;margin:28px 0 14px;flex-wrap:wrap}
-input,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px}
-input{flex:1 1 220px}
-input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.chip{font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:5px 14px;display:flex;align-items:center;gap:7px}
-.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
-.chip small{color:var(--muted)}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.chip[aria-pressed=true] small{color:inherit;opacity:.75}
-.count{color:var(--muted);font-size:.85rem;margin:0 0 8px}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-li{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--line);border-inline-start:7px solid var(--c);border-radius:10px;padding:12px 16px}
-.info{flex:1;min-width:0}
-.title{font-weight:600}
-.meta{font-size:.82rem;color:var(--muted)}
-.type{font-size:.78rem;border:1px solid var(--line);border-radius:6px;padding:0 8px;margin-inline-start:6px;color:var(--ink)}
-.open{flex:none;text-decoration:none;font-weight:600;font-size:.9rem;background:var(--accent);color:var(--on-accent);padding:7px 18px;border-radius:8px}
-.open:hover{filter:brightness(1.07)}
-.soon{flex:none;font-size:.85rem;color:var(--muted)}
-.empty{text-align:center;color:var(--muted);padding:44px 10px;border:1.5px dashed var(--line);border-radius:10px;background:var(--card)}
-@media (max-width:480px){li{flex-wrap:wrap}.open,.soon{margin-inline-start:auto}}
+body{margin:0;min-height:100vh;font-family:Cairo,Tahoma,system-ui,sans-serif;color:var(--tx);line-height:1.6;background:var(--bg) radial-gradient(var(--dot) 1px,transparent 1.2px) 0 0/24px 24px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #818cf8;outline-offset:2px}
+.top{background:var(--head);border-bottom:1px solid var(--line)}
+.bar,.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#6366f1)}
+.brand h1{margin:0;font-size:1.05rem;font-weight:700;line-height:1.3}
+.brand small{color:var(--mut);font-size:.78rem}
+#theme{width:44px;height:44px;border:0;border-radius:12px;display:grid;place-items:center;cursor:pointer;background:var(--tbg);color:var(--tfg)}
+.wrap{padding-block:28px 60px}
+.search{position:relative}
+.search svg{position:absolute;inset-inline-start:20px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.search input{width:100%;font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;padding-inline-start:58px}
+.search input::placeholder{color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--g)}
+.num{font-size:1.9rem;font-weight:700;line-height:1.2;margin-top:10px}
+.lab{color:var(--mut);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.card{position:relative;display:flex;flex-direction:column;text-align:start;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 22px 18px;overflow:hidden;transition:transform .15s,border-color .15s}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 60%,#fff))}
+.card:hover{transform:translateY(-3px);border-color:var(--c)}
+.tile{width:60px;height:60px;border-radius:16px;background:#fff;border:1px solid rgba(0,0,0,.08);display:grid;place-items:center;font-size:30px;line-height:1;flex:none}
+.card h2{font-size:1.15rem;font-weight:700;margin:16px 0 4px;line-height:1.35}
+.card p{margin:0 0 16px;color:var(--mut);font-size:.82rem;min-height:2.6em}
+.foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:flex;gap:18px;color:var(--mut);font-size:.82rem}
+.foot span{display:flex;align-items:center;gap:6px}
+.foot .l{color:#6d6df5}.foot .k{color:#22b8cf}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:44px 10px;border:1px dashed var(--line);border-radius:18px}
+.card{color:inherit;text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:8px;color:#818cf8;text-decoration:none;font-weight:600;margin-bottom:18px}
+.back:hover{text-decoration:underline}
+.hero{position:relative;display:flex;align-items:center;gap:20px;min-height:165px;padding:26px 28px;border-radius:22px;overflow:hidden;color:#fff;background:linear-gradient(to left,var(--c),color-mix(in srgb,var(--c) 70%,#fff))}
+.deco{position:absolute;inset-inline-end:4%;top:50%;transform:translateY(-50%) rotate(-12deg);font-size:230px;line-height:1;filter:brightness(0);opacity:.16;pointer-events:none}
+.hero .tile{width:70px;height:70px;font-size:36px;border-radius:18px;position:relative}
+.hi{position:relative;min-width:0}
+.hero h2{margin:0;font-size:1.9rem;font-weight:700;line-height:1.3}
+.hero p{margin:4px 0 0;font-size:.9rem;opacity:.92}
+.cnt{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:.88rem;opacity:.92}
+.cnt span{display:flex;align-items:center;gap:6px}
+.tabs{display:flex;gap:12px;margin:22px 0 8px;flex-wrap:wrap}
+.tab{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 22px}
+.tab.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.ph{display:flex;align-items:center;gap:10px;font-size:1.35rem;margin:26px 0 14px}
+.acc{background:var(--deep);border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--card)}
+.acc summary::-webkit-details-marker{display:none}
+.sg{display:flex;align-items:center;gap:10px;font-weight:700}
+.chev{transition:transform .15s}
+.acc[open] .chev{transform:rotate(180deg)}
+.pill{font-size:.78rem;font-weight:600;color:#818cf8;background:rgba(99,102,241,.16);border-radius:99px;padding:2px 12px}
+.ab{padding:10px 14px 14px}
+.lr{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;padding:11px 10px;border-radius:10px}
+a.lr:hover{background:var(--soft)}
+.lr em{font-style:normal;color:var(--mut);font-size:.82rem;margin-inline-start:auto}
+.ki{display:grid;place-items:center;flex:none;color:#818cf8}
+.note{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;line-height:1.8}
+.note svg{flex:none;margin-top:6px}
+#course .empty{margin-top:24px}
+.hb{display:grid;place-items:center;width:36px;height:36px;color:var(--mut);border-radius:10px}
+.hb:hover{color:var(--tx);background:var(--soft)}
+[hidden]{display:none!important}
+@media(max-width:560px){.stats{gap:10px}.stat{padding:14px}.ico{width:38px;height:38px}.num{font-size:1.5rem}.lab{font-size:.75rem}.bar,.wrap{padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <span class="badge">نسخة للقراءة</span>
-    <h1>مكتبة مواد cce lvl100</h1>
-    <p>المحاضرات والملخصات والشيتات والامتحانات كلها في مكان واحد. اختار المادة أو ابحث بالاسم.</p>
-  </header>
-
-  <div class="tools">
-    <input id="q" type="search" placeholder="ابحث عن محاضرة أو ملخص…" aria-label="بحث">
-    <select id="type" aria-label="نوع الملف"></select>
+<header class="top">
+  <div class="bar">
+    <div class="brand">
+      <a class="hb" id="hb" href="#" aria-label="رجوع" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="logo"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3z"/><path d="M5 13.2v4L12 21l7-3.8v-4L12 17l-7-3.8z"/></svg></div>
+      <div><h1 id="hn">مكتبة مواد cce lvl100</h1><small id="hs">نسخة للقراءة فقط</small></div>
+    </div>
+    <button id="theme" type="button"></button>
   </div>
-  <div class="chips" id="chips" role="group" aria-label="المواد"></div>
-  <p class="count" id="count" aria-live="polite"></p>
-  <ul id="list"></ul>
+</header>
+
+<main class="wrap">
+<div id="home">
+  <div class="search">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="ابحث عن مقرر…" aria-label="بحث">
+  </div>
+  <section class="stats" id="stats" aria-label="إحصائيات"></section>
+  <section class="grid" id="grid"></section>
 </div>
+<div id="course" hidden></div>
+</main>
 
 <script>
 /* ===== عدّل البيانات من هنا فقط =====
-   s = كود المادة، t = النوع، title = العنوان، url = رابط الملف (سيبه "" لو لسه مفيش) */
+   المواد:  id = كود صغير بالإنجليزي، name = الاسم، c = اللون، icon = إيموجي، doc = أسماء الدكاترة (اختياري)، notes = ملاحظات ["..."] (اختياري)
+   الملفات: s = لازم يطابق id المادة بالظبط، t = النوع، title = العنوان، url = الرابط ("" لو لسه مفيش) */
 const subjects=[
-  {id:"math",name:"math 3",c:"#3b6fd4"},
-  {id:"circuits",name:"circuits 1",c:"#d4553b"},
-  {id:"logic",name:"logic 1",c:"#2f9e75"},
-  {id:"solid",name:"solid state electronics",c:"#8a5cc7"},
-  {id:"stat",name:"Statistics & Probability Theory",c:"#c98a00"},
-  {id:"comm",name:"Communication and Presentation Skills",c:"#2a9db5"},
-    {id:"exams",name:"امتحانات CCE",c:"#c2417a"},
+  {id:"math",name:"math 3",c:"#3b6fd4",icon:"📐",doc:"Dr. Ehab"},
+  {id:"circuits",name:"circuits 1",c:"#d4553b",icon:"⚡",doc:"Dr. Mohammed Zaki"},
+  {id:"logic",name:"logic 1",c:"#2f9e75",icon:"🧮",doc:"Dr. Khaled Elgamily"},
+  {id:"solid",name:"solid state electronics",c:"#8a5cc7",icon:"🔬",doc:"Dr. Hussain"},
+  {id:"stat",name:"Statistics & Probability Theory",c:"#c98a00",icon:"📊",doc:"Dr. Hamouda"},
+  {id:"comm",name:"Communication and Presentation Skills",c:"#2a9db5",icon:"🎤",doc:"Dr. Mohammed Elbelkasi"},
+  {id:"exams",name:"امتحانات CCE",c:"#c2417a",icon:"📝",doc:""}
 ];
 const types=["مجلد","محاضرة","ملخص","شيت","امتحان","كتاب"];
 const items=[
@@ -79,59 +125,130 @@ const items=[
   {s:"circuits",t:"مجلد",title:"كل ملفات Circuits 26/27",url:"https://drive.google.com/drive/folders/16TbNzCi_BCvnyY2QrQQYZXjYefA64vW1"},
   {s:"math",t:"مجلد",title:"كل ملفات Math 3 (الترم الأول 2026/2027)",url:"https://drive.google.com/drive/folders/1zmTRH8-zKRKBKOienKk3Gp-ZQwkRJFXU"},
   {s:"solid",t:"مجلد",title:"كل ملفات Solid-state Electronics",url:"https://drive.google.com/drive/folders/18E_gpPbSG45WHUh8kUUQ1nZNRziQJD0M"},
-    {s:"exams",t:"امتحان",title:"كل امتحانات CCE (Level 100)",url:"https://drive.google.com/drive/folders/1Nn9F1JrKQHHZa4wORuv7Oz726qULwy9A"},
+  {s:"exams",t:"امتحان",title:"كل امتحانات CCE (Level 100)",url:"https://drive.google.com/drive/folders/1Nn9F1JrKQHHZa4wORuv7Oz726qULwy9A"}
 ];
 /* ===================================== */
 
 const $=id=>document.getElementById(id);
-const by=Object.fromEntries(subjects.map(s=>[s.id,s]));
-const norm=s=>s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
-let q="",sub="all",typ="all";
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const norm=s=>(s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const svg=(p,f)=>`<svg viewBox="0 0 24 24" width="${f?22:16}" height="${f?22:16}" fill="${f?"currentColor":"none"}" stroke="${f?"none":"currentColor"}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I={
+  book:svg('<path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3V3zm3 15h8V6H8v12z"/>',1),
+  layers:svg('<path d="m12 3 9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/>'),
+  link:svg('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+  sun:svg('<circle cx="12" cy="12" r="4.5"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',1),
+  moon:svg('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',1)
+};
 
-$("type").innerHTML='<option value="all">كل الأنواع</option>'+types.map(t=>`<option>${t}</option>`).join("");
+const subs=subjects.map(s=>{const its=items.filter(i=>i.s===s.id);return {...s,its,ty:[...new Set(its.map(i=>i.t))]}});
 
-function chips(){
-  const box=$("chips");box.textContent="";
-  [{id:"all",name:"الكل"},...subjects].forEach(s=>{
-    const n=s.id==="all"?items.length:items.filter(i=>i.s===s.id).length;
-    const b=document.createElement("button");
-    b.className="chip";b.type="button";b.setAttribute("aria-pressed",sub===s.id);
-    if(s.c)b.style.setProperty("--c",s.c);
-    b.innerHTML=(s.c?"<i></i>":"")+`<span>${s.name}</span><small>${n}</small>`;
-    b.onclick=()=>{sub=s.id;chips();render()};
-    box.appendChild(b);
-  });
+function stats(){
+  const st=[
+    ["المقررات",subs.length,I.book,"#7c3aed,#6366f1"],
+    ["الأقسام",subs.reduce((n,s)=>n+s.ty.length,0),svg('<path d="m12 3 9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/>'),"#06b6d4,#2563eb"],
+    ["الروابط",subs.reduce((n,s)=>n+s.its.filter(i=>i.url).length,0),I.link,"#10b981,#059669"]
+  ];
+  $("stats").replaceChildren(...st.map(([l,n,ic,g])=>{
+    const d=el("div","stat"),i=el("div","ico");
+    i.style.setProperty("--g",`linear-gradient(135deg,${g})`);i.innerHTML=ic;
+    d.append(i,el("div","num",n),el("div","lab",l));return d;
+  }));
 }
 
 function render(){
-  const list=$("list");list.textContent="";
-  const res=items.filter(i=>(sub==="all"||i.s===sub)&&(typ==="all"||i.t===typ)&&(!q||norm(i.title).includes(q)));
-  $("count").textContent=res.length?`${res.length} ملف`:"";
-  if(!res.length){
-    const d=document.createElement("div");d.className="empty";
-    d.textContent="مفيش نتايج. جرّب كلمة تانية أو اختار «الكل».";
-    list.appendChild(d);return;
-  }
-  res.forEach(i=>{
-    const sj=by[i.s]||{name:i.s,c:"#6b7a8f"};
-    const li=document.createElement("li");li.style.setProperty("--c",sj.c);
-    const info=document.createElement("div");info.className="info";
-    const t=document.createElement("div");t.className="title";t.textContent=i.title;
-    const m=document.createElement("div");m.className="meta";m.textContent=sj.name;
-    const ty=document.createElement("span");ty.className="type";ty.textContent=i.t;m.appendChild(ty);
-    info.append(t,m);li.appendChild(info);
-    if(i.url){
-      const a=document.createElement("a");a.className="open";a.href=i.url;a.target="_blank";a.rel="noopener";a.textContent="فتح";li.appendChild(a);
-    }else{
-      const s=document.createElement("span");s.className="soon";s.textContent="قريبًا";li.appendChild(s);
-    }
-    list.appendChild(li);
+  const q=norm($("q").value.trim()),g=$("grid");
+  const res=subs.filter(s=>!q||norm([s.name,s.doc,...s.its.map(i=>i.title)].join(" ")).includes(q));
+  g.textContent="";
+  if(!res.length){g.append(el("div","empty","مفيش مقررات بالاسم ده. جرّب كلمة تانية."));return}
+  res.forEach(s=>{
+    const b=el("a","card");b.href="#"+encodeURIComponent(s.id);b.style.setProperty("--c",s.c);
+    const foot=el("div","foot"),a=el("span"),k=el("span");
+    a.className="l";a.innerHTML=I.layers;a.append(` ${s.ty.length} قسم`);
+    k.className="k";k.innerHTML=I.link;k.append(` ${s.its.filter(i=>i.url).length} رابط`);
+    foot.append(a,k);
+    b.append(el("div","tile",s.icon||"📘"),el("h2",null,s.name),el("p",null,s.doc||s.ty.join("، ")||"قريبًا"),foot);
+    g.append(b);
   });
 }
 
-$("q").addEventListener("input",e=>{q=norm(e.target.value.trim());render()});
-$("type").addEventListener("change",e=>{typ=e.target.value;render()});
-chips();render();
+const ARR=svg('<path d="M5 12h14M13 6l6 6-6 6"/>');
+const NOTE='<svg viewBox="0 0 24 24" width="16" height="16" fill="#facc15"><path d="M5 3h14a2 2 0 0 1 2 2v9l-7 7H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+const KI={
+  yt:'<svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff3b30"/><path d="m10 9 5 3-5 3z" fill="#fff"/></svg>',
+  pdf:'<svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#ef4444"/><path d="M14 2v6h6z" fill="#fff" opacity=".55"/></svg>',
+  folder:'<svg viewBox="0 0 24 24" width="21" height="21" fill="#f5b82e"><path d="M3 6a2 2 0 0 1 2-2h4.2a2 2 0 0 1 1.5.7L12 6h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>',
+  link:I.link
+};
+const kind=u=>/youtu/.test(u)?"yt":/\.pdf($|\?)/i.test(u)?"pdf":/drive\.google\.com\/drive\/folders/.test(u)?"folder":"link";
+
+function course(s){
+  const c=$("course");c.textContent="";c.style.setProperty("--c",s.c);
+  const notes=s.notes||[],links=s.its.filter(i=>i.url).length;
+  const back=el("a","back");back.href="#";back.innerHTML=ARR+" العودة للرئيسية";
+
+  const hero=el("div","hero"),info=el("div","hi"),cnt=el("div","cnt");
+  [[I.layers,`${s.ty.length} قسم`],[I.link,`${links} رابط`],...(notes.length?[[NOTE,`${notes.length} ملاحظة`]]:[])].forEach(([ic,t])=>{
+    const x=el("span");x.innerHTML=ic;x.append(" "+t);cnt.append(x);
+  });
+  info.append(el("h2",null,s.name));
+  if(s.doc)info.append(el("p",null,s.doc));
+  info.append(cnt);
+  hero.append(el("div","deco",s.icon||"📘"),el("div","tile",s.icon||"📘"),info);
+
+  const tabs=el("div","tabs"),p1=el("div"),p2=el("div");
+  const mk=(ic,t,p,on)=>{
+    const b=el("button","tab"+(on?" on":""));b.type="button";b.innerHTML=ic;b.append(" "+t);
+    b.onclick=()=>{[...tabs.children].forEach(x=>x.classList.toggle("on",x===b));p1.hidden=p!==p1;p2.hidden=p!==p2};
+    return b;
+  };
+  tabs.append(mk(I.layers,"الأقسام والروابط",p1,1));
+  if(notes.length)tabs.append(mk(NOTE,`الملاحظات (${notes.length})`,p2));
+  p2.hidden=true;
+
+  const h=el("h3","ph","📁");h.append(el("span",null,"الأقسام"));p1.append(h);
+  [...types,...s.ty.filter(t=>!types.includes(t))].filter(t=>s.ty.includes(t)).forEach(t=>{
+    const its=s.its.filter(i=>i.t===t),d=el("details","acc"),sm=el("summary"),g=el("span","sg"),bd=el("div","ab");
+    d.open=true;g.innerHTML=CHEV;g.append(el("b",null,t));
+    sm.append(g,el("span","pill",`${its.length} رابط`));
+    its.forEach(i=>{
+      const a=el(i.url?"a":"div","lr"+(i.url?"":" off")),ic=el("span","ki");
+      if(i.url){a.href=i.url;a.target="_blank";a.rel="noopener"}
+      ic.innerHTML=KI[kind(i.url||"")];
+      a.append(ic,el("span",null,i.title));
+      if(!i.url)a.append(el("em",null,"قريبًا"));
+      bd.append(a);
+    });
+    d.append(sm,bd);p1.append(d);
+  });
+  if(!s.its.length)p1.append(el("div","empty","لسه مفيش ملفات في المقرر ده."));
+
+  notes.forEach(n=>{const x=el("div","note");x.innerHTML=NOTE;x.append(el("span",null,n));p2.append(x)});
+  c.append(back,hero,tabs,p1,p2);
+}
+
+function route(){
+  const s=subs.find(x=>x.id===decodeURIComponent(location.hash.slice(1)));
+  $("home").hidden=!!s;$("course").hidden=!s;$("hb").hidden=!s;$("hs").hidden=!!s;
+  $("hn").textContent=s?s.name:"مكتبة مواد cce lvl100";
+  document.title=s?s.name+" | مكتبة مواد cce lvl100":"مكتبة مواد cce lvl100";
+  if(s){course(s);scrollTo(0,0)}
+}
+
+const root=document.documentElement;
+function setTheme(t){
+  root.dataset.theme=t;$("theme").innerHTML=t==="dark"?I.sun:I.moon;
+  $("theme").setAttribute("aria-label",t==="dark"?"الوضع الفاتح":"الوضع الداكن");
+  try{localStorage.setItem("theme",t)}catch(e){}
+}
+let saved;try{saved=localStorage.getItem("theme")}catch(e){}
+setTheme(saved==="light"?"light":"dark");
+$("theme").onclick=()=>setTheme(root.dataset.theme==="dark"?"light":"dark");
+
+$("q").addEventListener("input",render);
+addEventListener("hashchange",route);
+stats();render();route();
 </script>
 </body>
 </html>
