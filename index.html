@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة مواد cce lvl100</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f7f2;--grid:#e1e6ec;--card:#fff;--muted:#5b6b7f;--line:#cfd7e0;--accent:#f2a900;--on-accent:#14213d}
+@media (prefers-color-scheme:dark){:root{--ink:#e8edf5;--paper:#0f1724;--grid:#1a2536;--card:#162133;--muted:#9aa9bd;--line:#2a3a52}}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;font-family:"Readex Pro",Tahoma,system-ui,sans-serif;color:var(--ink);background:var(--paper);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+background-size:28px 28px;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:40px 18px 64px}
+header h1{font-size:clamp(1.9rem,6vw,3rem);font-weight:600;margin:10px 0 6px;line-height:1.25}
+header p{margin:0;color:var(--muted);max-width:52ch}
+.badge{display:inline-block;border:1.5px solid var(--ink);padding:1px 12px;border-radius:99px;font-size:.8rem}
+.tools{display:flex;gap:10px;margin:28px 0 14px;flex-wrap:wrap}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px}
+input{flex:1 1 220px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:5px 14px;display:flex;align-items:center;gap:7px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
+.chip small{color:var(--muted)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip[aria-pressed=true] small{color:inherit;opacity:.75}
+.count{color:var(--muted);font-size:.85rem;margin:0 0 8px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--line);border-inline-start:7px solid var(--c);border-radius:10px;padding:12px 16px}
+.info{flex:1;min-width:0}
+.title{font-weight:600}
+.meta{font-size:.82rem;color:var(--muted)}
+.type{font-size:.78rem;border:1px solid var(--line);border-radius:6px;padding:0 8px;margin-inline-start:6px;color:var(--ink)}
+.open{flex:none;text-decoration:none;font-weight:600;font-size:.9rem;background:var(--accent);color:var(--on-accent);padding:7px 18px;border-radius:8px}
+.open:hover{filter:brightness(1.07)}
+.soon{flex:none;font-size:.85rem;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:44px 10px;border:1.5px dashed var(--line);border-radius:10px;background:var(--card)}
+@media (max-width:480px){li{flex-wrap:wrap}.open,.soon{margin-inline-start:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">نسخة للقراءة</span>
+    <h1>مكتبة مواد cce lvl100</h1>
+    <p>المحاضرات والملخصات والشيتات والامتحانات كلها في مكان واحد. اختار المادة أو ابحث بالاسم.</p>
+  </header>
+
+  <div class="tools">
+    <input id="q" type="search" placeholder="ابحث عن محاضرة أو ملخص…" aria-label="بحث">
+    <select id="type" aria-label="نوع الملف"></select>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="المواد"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul id="list"></ul>
+</div>
+
+<script>
+/* ===== عدّل البيانات من هنا فقط =====
+   s = كود المادة، t = النوع، title = العنوان، url = رابط الملف (سيبه "" لو لسه مفيش) */
+const subjects=[
+  {id:"math",name:"math 3",c:"#3b6fd4"},
+  {id:"circuits",name:"circuits 1",c:"#d4553b"},
+  {id:"logic",name:"logic 1",c:"#2f9e75"},
+  {id:"solid",name:"solid state electronics",c:"#8a5cc7"},
+  {id:"stat",name:"Statistics & Probability Theory",c:"#c98a00"},
+  {id:"comm",name:"Communication and Presentation Skills",c:"#2a9db5"},
+    {id:"exams",name:"امتحانات CCE",c:"#c2417a"},
+];
+const types=["مجلد","محاضرة","ملخص","شيت","امتحان","كتاب"];
+const items=[
+  {s:"stat",t:"مجلد",title:"كل ملفات Statistics & Probability Theory",url:"https://drive.google.com/drive/folders/1T7zn2GvO_aCuZAt9PHxudQWS5vnaKWGb"},
+  {s:"comm",t:"مجلد",title:"كل ملفات Communication and Presentation Skills",url:"https://drive.google.com/drive/folders/1qGyfzjX3s2e1kB4UuIXJ48NCWREgOXZT"},
+  {s:"logic",t:"مجلد",title:"كل ملفات Logic 1",url:"https://drive.google.com/drive/folders/1wu78jeV3js-L-YKfa4P_uywWwookqahs"},
+  {s:"circuits",t:"مجلد",title:"كل ملفات Circuits 26/27",url:"https://drive.google.com/drive/folders/16TbNzCi_BCvnyY2QrQQYZXjYefA64vW1"},
+  {s:"math",t:"مجلد",title:"كل ملفات Math 3 (الترم الأول 2026/2027)",url:"https://drive.google.com/drive/folders/1zmTRH8-zKRKBKOienKk3Gp-ZQwkRJFXU"},
+  {s:"solid",t:"مجلد",title:"كل ملفات Solid-state Electronics",url:"https://drive.google.com/drive/folders/18E_gpPbSG45WHUh8kUUQ1nZNRziQJD0M"},
+    {s:"exams",t:"امتحان",title:"كل امتحانات CCE (Level 100)",url:"https://drive.google.com/drive/folders/1Nn9F1JrKQHHZa4wORuv7Oz726qULwy9A"},
+];
+/* ===================================== */
+
+const $=id=>document.getElementById(id);
+const by=Object.fromEntries(subjects.map(s=>[s.id,s]));
+const norm=s=>s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+let q="",sub="all",typ="all";
+
+$("type").innerHTML='<option value="all">كل الأنواع</option>'+types.map(t=>`<option>${t}</option>`).join("");
+
+function chips(){
+  const box=$("chips");box.textContent="";
+  [{id:"all",name:"الكل"},...subjects].forEach(s=>{
+    const n=s.id==="all"?items.length:items.filter(i=>i.s===s.id).length;
+    const b=document.createElement("button");
+    b.className="chip";b.type="button";b.setAttribute("aria-pressed",sub===s.id);
+    if(s.c)b.style.setProperty("--c",s.c);
+    b.innerHTML=(s.c?"<i></i>":"")+`<span>${s.name}</span><small>${n}</small>`;
+    b.onclick=()=>{sub=s.id;chips();render()};
+    box.appendChild(b);
+  });
+}
+
+function render(){
+  const list=$("list");list.textContent="";
+  const res=items.filter(i=>(sub==="all"||i.s===sub)&&(typ==="all"||i.t===typ)&&(!q||norm(i.title).includes(q)));
+  $("count").textContent=res.length?`${res.length} ملف`:"";
+  if(!res.length){
+    const d=document.createElement("div");d.className="empty";
+    d.textContent="مفيش نتايج. جرّب كلمة تانية أو اختار «الكل».";
+    list.appendChild(d);return;
+  }
+  res.forEach(i=>{
+    const sj=by[i.s]||{name:i.s,c:"#6b7a8f"};
+    const li=document.createElement("li");li.style.setProperty("--c",sj.c);
+    const info=document.createElement("div");info.className="info";
+    const t=document.createElement("div");t.className="title";t.textContent=i.title;
+    const m=document.createElement("div");m.className="meta";m.textContent=sj.name;
+    const ty=document.createElement("span");ty.className="type";ty.textContent=i.t;m.appendChild(ty);
+    info.append(t,m);li.appendChild(info);
+    if(i.url){
+      const a=document.createElement("a");a.className="open";a.href=i.url;a.target="_blank";a.rel="noopener";a.textContent="فتح";li.appendChild(a);
+    }else{
+      const s=document.createElement("span");s.className="soon";s.textContent="قريبًا";li.appendChild(s);
+    }
+    list.appendChild(li);
+  });
+}
+
+$("q").addEventListener("input",e=>{q=norm(e.target.value.trim());render()});
+$("type").addEventListener("change",e=>{typ=e.target.value;render()});
+chips();render();
+</script>
+</body>
+</html>
